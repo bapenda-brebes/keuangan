@@ -1,0 +1,50 @@
+<?php
+//print_r($_POST);
+include('koneksi.php');
+include('fungsi.php');
+$arrayskpd=mysqli_fetch_array(mysqli_query($GLOBALS["___mysqli_ston"], "SELECT * FROM tb_bantu_pengikut where tahun='".$_POST['tahun']."'"));
+$kantor=mysqli_fetch_array(mysqli_query($GLOBALS["___mysqli_ston"], "SELECT * FROM tb_kantor"));
+
+?>		
+		<table cellspacing="0"  cellpadding="0" border="0" width="100%">
+							<tr style="font-size:18px">
+							<td rowspan="4" width="10%"><img src="lambang3.png"></td>
+							  <td align="center" colspan="2">PEMERINTAH KABUPATEN BREBES<br/>
+                              <font size="-1"><?php echo $kantor['nmkantor'];?><br/>
+                              <?php echo $kantor['alamat'];?><br/>
+                              <?php echo $kantor['kodepos'];?></font>
+                              </td>
+                            </tr>  
+		</table><b><hr size="2px" color="#000000"></b>                          
+		<table cellspacing="0"  cellpadding="5" border="0"  width="100%">
+							<tr style="font-size:18px">
+							  <td align="center" colspan="3">DATA LEMBUR</td>
+							</tr>
+		</table><br/>                            
+		<?php
+		//$no=1;
+			$nama=mysqli_query($GLOBALS["___mysqli_ston"], "SELECT distinct(lembur) FROM tb_bantu_pengikut where tahun='".$_POST['tahun']."'");
+				while($baris_data=mysqli_fetch_array($nama)){ ?>
+				Nama Lembur : <?php echo $baris_data['lembur'];?><br/>
+                <table cellspacing="0"  cellpadding="2" border="1"  width="100%">
+                                    <tr style="font-size:14px">
+                                      <td align="center" width="5%">Nomor</td>
+                                      <td width="20%" align="center">Nama</td>
+                                      <td width="20%" align="center">NIP</td>
+                                      <td width="20%" align="center">Pangkat Golongan Ruang</td>
+                                      <td width="15%" align="center">Tanggal Lembur</td>
+                                    </tr>
+                                    <?php
+									$no=1;
+                                    $namapns=mysqli_query($GLOBALS["___mysqli_ston"], "SELECT * FROM tb_bantu_pengikut where tahun='".$_POST['tahun']."' and lembur='$baris_data[lembur]' order by tgl_berangkat");
+                                        while($baris_data2=mysqli_fetch_array($namapns)){ ?>
+                                    <tr style="font-size:14px">
+                                      <td align="center"><?php echo $no;?></td>
+                                      <td><?php echo $baris_data2['nama'];?></td>
+                                      <td><?php echo $baris_data2['nip'];?></td>
+                                      <td><?php echo $baris_data2['pangkat'];?> - <?php echo $baris_data2['gol'];?></td>
+                                      <td><?php echo tgl_indonesia2($baris_data2['tgl_berangkat']);?></td>
+                                    </tr>
+									<?php $no++;} ?>                                    
+                </table><br/>                         
+        <?php  } ?>

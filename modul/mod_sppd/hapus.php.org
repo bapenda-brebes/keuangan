@@ -1,0 +1,10 @@
+<?php
+//print_r($_GET);
+$nomor=$_GET['nomor'];
+$no_agenda=$_GET['no_agenda'];
+$tahun=$_GET['tahun'];
+$nip=$_GET['nip'];
+	$sql_hapus=mysqli_query($GLOBALS["___mysqli_ston"], "delete from tb_pengikut_sppd where nomor='$nomor'");
+	$sql_hapus2=mysqli_query($GLOBALS["___mysqli_ston"], "delete from tb_pengikut where no_agenda='$no_agenda' and tahun='$tahun' and nip='$nip'");
+	header("location:?modul=sppd&file=pengikut&tahun=$tahun&no_agenda=$no_agenda");
+?>	
